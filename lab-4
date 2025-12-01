@@ -1,0 +1,78 @@
+/**
+ * Prompt Quizzer - A simple quiz game that runs entirely in the browser console.
+ *
+ * This script demonstrates the use of arrays, loops, conditionals, and basic
+ * input/output (prompt/alert) in JavaScript, while also implementing case-
+ * and space-insensitive answer checking.
+ */
+
+// 1. Quiz Questions Array
+// Store all questions and their correct answers as an array of objects.
+// Note: Answers will be checked against the lowercased, trimmed version.
+const quizQuestions = [
+    {
+        question: "1. What is the capital of France?",
+        answer: "Paris"
+    },
+    {
+        question: "2. Which planet is known as the Red Planet?",
+        answer: "Mars"
+    },
+    {
+        question: "3. What is 5 + 7?",
+        answer: "12"
+    },
+    {
+        question: "4. Which language is used for web development besides HTML and CSS?",
+        answer: "JavaScript"
+    },
+    {
+        question: "5. What is the standard notation for the square root of 9?",
+        answer: "3"
+    }
+];
+
+// 2. Function to Run the Quiz
+function runQuiz() {
+    // 3. Score Initialization
+    let score = 0;
+    const totalQuestions = quizQuestions.length;
+
+    alert("Welcome to the Prompt Quizzer! Click OK to start.");
+
+    // 4. Loop Through Questions
+    for (let i = 0; i < totalQuestions; i++) {
+        const currentQuestion = quizQuestions[i];
+
+        // 5. Prompt for User Input
+        // Note: prompt() returns the input string or null if the user cancels.
+        const userAnswer = prompt(currentQuestion.question);
+
+        // Check if the user cancelled the quiz
+        if (userAnswer === null) {
+            alert("Quiz cancelled by user. Final score: " + score + " out of " + totalQuestions);
+            return; // Exit the function
+        }
+
+        // 6. Normalize the Input
+        const normalizedUserAnswer = userAnswer.toLowerCase().trim();
+        const normalizedCorrectAnswer = currentQuestion.answer.toLowerCase().trim();
+
+        // 7. Check the Answer and 8. Provide Immediate Feedback
+        if (normalizedUserAnswer === normalizedCorrectAnswer) {
+            alert("Correct! You earned a point.");
+            score++;
+        } else {
+            alert(`Wrong! The correct answer was: ${currentQuestion.answer}`);
+        }
+    }
+
+    // 9. Display the Final Score
+    alert(`Quiz Over! Your final score is ${score} out of ${totalQuestions}.`);
+}
+
+// 10. Run the Quiz in the Browser Console (Uncomment this line to run the quiz immediately upon pasting the code)
+// runQuiz();
+
+// To start the quiz, paste the code into your browser's console and execute the function manually:
+// runQuiz()
